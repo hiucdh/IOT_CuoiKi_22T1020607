@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Antigravity",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": 120, "left": -200, "attrs": { "i2c_address": "0x3c" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 100, "left": 250, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -50, "left": 250, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 250, "left": 250, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 290, "left": 250, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 250, "left": 350, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 290, "left": 350, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "oled1:VCC", "red", [] ],
+    [ "esp:GND", "oled1:GND", "black", [] ],
+    [ "esp:5", "oled1:SCL", "yellow", [] ],
+    [ "esp:4", "oled1:SDA", "green", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND", "dht1:GND", "black", [] ],
+    [ "esp:15", "dht1:SDA", "green", [] ],
+    [ "esp:3V3", "pot1:VCC", "red", [] ],
+    [ "esp:GND", "pot1:GND", "black", [] ],
+    [ "esp:34", "pot1:SIG", "orange", [] ],
+    [ "esp:12", "r1:1", "red", [] ],
+    [ "r1:2", "led1:A", "red", [] ],
+    [ "esp:GND", "led1:C", "black", [] ],
+    [ "esp:14", "r2:1", "blue", [] ],
+    [ "r2:2", "led2:A", "blue", [] ],
+    [ "esp:GND", "led2:C", "black", [] ]
+  ],
+  "dependencies": {}
+}
